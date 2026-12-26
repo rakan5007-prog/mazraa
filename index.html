@@ -5,7 +5,7 @@
 <title>مزرعة راكان</title>
 <meta name="description" content="لعبة مزرعة للأطفال">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="مزرعة راكان"><meta property="og:description" content="يلا نلعب في المزرعة!"><meta property="og:image" content="icon.png">
+<meta property="og:title" content="مزرعة راكان"><meta property="og:description" content="يلا نلعب في المزرعة!"><meta property="og:image" content="https://rakan5007-prog.github.io/mazraa/icon.png">
 <meta name="theme-color" content="#8fd06a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مزرعة راكان">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -309,6 +309,8 @@ const giggle=()=>[880,1050,930,1120,980].forEach((f,i)=>tone(f,i*.1,.09,.16,'tri
 
 /* ---------- saved progress ---------- */
 const KEY='lulu-cats-1';let S={lvl:0,got:0,cats:0,coin:-1,own:null,fur:[],milk:0,eggs:0,snd:1,who:'l',w:{l:{},g:{},n:{},h:{},t:{}}};
+/* progress carried over once from the old link; only plain short words and numbers are let in */
+try{const h=location.hash;if(h.startsWith('#s=')){history.replaceState(null,'',location.pathname);const ok=/^[a-z0-9_]{0,12}$/i,cl=(v,d=0)=>d>6?null:typeof v=='number'&&isFinite(v)||typeof v=='boolean'||v===null?v:typeof v=='string'?(ok.test(v)?v:''):Array.isArray(v)?v.slice(0,120).map(q=>cl(q,d+1)):typeof v=='object'?Object.fromEntries(Object.entries(v).filter(([k])=>ok.test(k)&&k!='__proto__').map(([k,q])=>[k,cl(q,d+1)])):null,o=cl(JSON.parse(atob(decodeURIComponent(h.slice(3))))),p=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.w&&!(p&&(p.lvl>0||p.coin>0||p.got>0)))localStorage.setItem(KEY,JSON.stringify(o))}}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.w)S={...S,...o}}catch(e){}for(const [k,v]of Object.entries({veg:0,wool:0,bag:{},toys:[],jb:0,jp:0,kn:0,kalb:[],kdec:[]}))if(S[k]==null)S[k]=v;if(!Array.isArray(S.pl)||S.pl.length!=18)S.pl=Array.from({length:18},(_,i)=>[[3,0],[1,0],[3,0],[0,0]][i%4].slice());if(S.kn==0)try{const o=JSON.parse(localStorage.getItem('lulu-cakes-1'));if(o&&Array.isArray(o.album)){S.kn=o.n|0;S.kalb=o.album;S.kdec=o.dec||[];S.coin=Math.max(0,S.coin)+Math.max(0,o.coin|0)}}catch(e){}S.w={l:{},g:{},n:{},h:{},t:{},...S.w};if(!Array.isArray(S.own))S.own=[0,1,2,3,4,5,6].slice(0,Math.min(7,S.cats));if(S.coin<0)S.coin=S.cats*2;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...S,toys:S.toys.map(q=>q.slice(0,3))}))}catch(e){}};
 const sprite={};
